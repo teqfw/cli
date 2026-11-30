@@ -1,10 +1,14 @@
 {
   "name": "@teqfw/cli",
   "version": "2.5.1",
-  "description": "Standard Node.js process host and composition root for TeqFW applications.",
+  "description": "Optional Node.js process host and composition root for TeqFW applications.",
   "type": "module",
   "license": "Apache-2.0",
-  "author": "Alex Gusev <alex@flancer64.com>",
+  "author": {
+    "name": "Alex Gusev",
+    "email": "alex@flancer64.com",
+    "url": "https://wiredgeese.com/"
+  },
   "homepage": "https://github.com/teqfw/cli#readme",
   "repository": {
     "type": "git",
@@ -90,5 +94,14 @@
   "devDependencies": {
     "@types/node": "^26.1.2",
     "typescript": "^5.9.3"
-  }
+  },
+  "keywords": [
+    "teqfw",
+    "tequila-framework",
+    "nodejs",
+    "process-host",
+    "composition-root",
+    "command-line",
+    "agent-skills"
+  ]
 }
