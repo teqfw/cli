@@ -1,6 +1,6 @@
 {
   "name": "@teqfw/cli",
-  "version": "2.5.1",
+  "version": "2.5.2",
   "description": "Optional Node.js process host and composition root for TeqFW applications.",
   "type": "module",
   "license": "Apache-2.0",

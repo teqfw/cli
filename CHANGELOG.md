@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## 2.5.2 - 2026-11-30
+
+- Align package documentation, local TeqFW icon, metadata, and Agent Skill discovery with the shared platform identity.
+
+
 ## [2.5.1] - 2026-11-14
 
 - Refine the published JSDoc and ambient types and enable stricter project
