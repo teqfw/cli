@@ -15,7 +15,7 @@ components, selects a command, and coordinates execution and shutdown.
 
 ## Why use it
 
-A single host can run finite maintenance commands and long-running services.
+A shared process host lets applications run finite maintenance commands and long-running services with the same composition and lifecycle conventions.
 Packages contribute command and lifecycle metadata; the host retains control
 of composition and process status. CLI loads configuration before starting
 participants and shuts them down in reverse startup order.
