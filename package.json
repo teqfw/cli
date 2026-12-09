@@ -2,89 +2,54 @@
   "name": "@teqfw/cli",
   "version": "2.5.2",
   "description": "Optional Node.js process host and composition root for TeqFW applications.",
-  "type": "module",
-  "license": "Apache-2.0",
-  "author": {
-    "name": "Alex Gusev",
-    "email": "alex@flancer64.com",
-    "url": "https://wiredgeese.com/"
-  },
+  "keywords": [
+    "agent-skills",
+    "command-line",
+    "composition-root",
+    "modular-applications",
+    "nodejs",
+    "process-host",
+    "teqfw",
+    "tequila-framework"
+  ],
   "homepage": "https://github.com/teqfw/cli#readme",
+  "bugs": {
+    "url": "https://github.com/teqfw/cli/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/teqfw/cli.git"
   },
-  "bugs": {
-    "url": "https://github.com/teqfw/cli/issues"
+  "license": "Apache-2.0",
+  "author": {
+    "email": "alex@flancer64.com",
+    "name": "Alex Gusev",
+    "url": "https://wiredgeese.com/"
   },
-  "engines": {
-    "node": ">=20"
-  },
+  "type": "module",
+  "types": "types.d.ts",
   "bin": {
     "teq": "bin/teq.mjs"
   },
-  "types": "types.d.ts",
   "files": [
+    "bin/",
+    "CHANGELOG.md",
+    "jsconfig.json",
+    "LICENSE",
+    "README.md",
     "skills/",
     "src/",
-    "bin/",
-    "jsconfig.json",
-    "README.md",
-    "CHANGELOG.md",
-    "LICENSE",
     "types.d.ts"
   ],
-  "teqfw": {
-    "fw": {
-      "di": {
-        "namespaces": [
-          {
-            "prefix": "TeqFw_Cli_",
-            "path": "./src",
-            "ext": ".mjs"
-          }
-        ]
-      },
-      "cli": {
-        "commands": [
-          {
-            "id": "cfg:sort",
-            "summary": "Order a valid dotenv configuration file.",
-            "arguments": [
-              {
-                "name": "file",
-                "kind": "string",
-                "required": false,
-                "description": "Dotenv file path, relative to the launch cwd."
-              }
-            ],
-            "options": [
-              {
-                "name": "check",
-                "kind": "boolean",
-                "description": "Fail when the file requires ordering."
-              },
-              {
-                "name": "dry-run",
-                "kind": "boolean",
-                "description": "Report a pending rewrite without changing the file."
-              }
-            ],
-            "component": "TeqFw_Cli_Cli_Command_Cfg_Sort$"
-          }
-        ]
-      }
-    }
-  },
   "scripts": {
     "test": "npm run test:unit && npm run test:package && npm run test:integration && npm run test:acceptance",
-    "test:unit": "find test/unit -name '*.test.mjs' -print0 | xargs -0 node --test",
-    "test:package": "find test/package -name '*.test.mjs' -print0 | xargs -0 node --test",
-    "test:integration": "find test/integration -name '*.test.mjs' -print0 | xargs -0 node --test",
     "test:acceptance": "find test/acceptance -name '*.test.mjs' -print0 | xargs -0 node --test",
-    "validate:esm": "teqfw-esm-validator src --profile base",
+    "test:integration": "find test/integration -name '*.test.mjs' -print0 | xargs -0 node --test",
+    "test:package": "find test/package -name '*.test.mjs' -print0 | xargs -0 node --test",
+    "test:unit": "find test/unit -name '*.test.mjs' -print0 | xargs -0 node --test",
+    "typecheck": "tsc -p jsconfig.json",
     "validate:ctx": "adsm-ctx adsm-ctx:validate .",
-    "typecheck": "tsc -p jsconfig.json"
+    "validate:esm": "teqfw-esm-validator src --profile base"
   },
   "dependencies": {
     "@teqfw/cfg": ">=2.0.0",
@@ -95,14 +60,49 @@
     "@types/node": "^26.1.2",
     "typescript": "^5.9.3"
   },
-  "keywords": [
-    "teqfw",
-    "tequila-framework",
-    "modular-applications",
-    "agent-skills",
-    "nodejs",
-    "process-host",
-    "composition-root",
-    "command-line"
-  ]
+  "engines": {
+    "node": ">=20"
+  },
+  "teqfw": {
+    "fw": {
+      "cli": {
+        "commands": [
+          {
+            "arguments": [
+              {
+                "description": "Dotenv file path, relative to the launch cwd.",
+                "kind": "string",
+                "name": "file",
+                "required": false
+              }
+            ],
+            "component": "TeqFw_Cli_Cli_Command_Cfg_Sort$",
+            "id": "cfg:sort",
+            "options": [
+              {
+                "description": "Fail when the file requires ordering.",
+                "kind": "boolean",
+                "name": "check"
+              },
+              {
+                "description": "Report a pending rewrite without changing the file.",
+                "kind": "boolean",
+                "name": "dry-run"
+              }
+            ],
+            "summary": "Order a valid dotenv configuration file."
+          }
+        ]
+      },
+      "di": {
+        "namespaces": [
+          {
+            "ext": ".mjs",
+            "path": "./src",
+            "prefix": "TeqFw_Cli_"
+          }
+        ]
+      }
+    }
+  }
 }
